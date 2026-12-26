@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: >-
+    McCoy-Wu Airy mass law at every fixed level of the ordered planar Ising scaling limit, from cited results on mixing, strips and isolated masses
+  description: >-
+    One compared theorem, IsingParticleCounting.theorem_1_1, which is Theorem 1.1 of the paper. It is
+    about the nearest-neighbour Ising model on the square lattice at inverse temperature
+    beta_c + 1/R and field u R^(-15/8), u > 0. All cited results are named hypotheses.
+    Let m_j(u) be the masses below 2 mu, mu = 8, of the particles of the scaling
+    limit R to infinity at the field u, in nondecreasing order and counted with multiplicity. A
+    particle is an irreducible summand of the representation of the connected Poincare group on an
+    eigenspace of the mass operator for a positive mass. For every fixed j >= 1 the j-th particle exists for all small
+    u, and (m_j(u) - mu) / u^(2/3) tends to lambda_j = z_j (2 M_0)^(2/3) kappa^(-1/3) as u tends to
+    zero from above, where kappa = 4, M_0 = (8 sqrt 2)^(1/8) and -z_j is the j-th zero of the Airy
+    function. Every fixed initial segment of the list consists of simple masses for all small u. In
+    every bounded interval whose endpoints are no lambda_j the number of scaled mass shifts,
+    counted with multiplicity, is eventually the number of the lambda_j in it. The theorem assumes,
+    for each u, the theory of the scaling limit with its limits of lattice expectations, bounds for
+    Ising laws in finite sets near the critical temperature, the spontaneous
+    magnetization M_0 R^(-1/8) (1 + o(1)) of the plane without a field, estimates for the transfer
+    matrix of a strip of fixed half-width in a weak field, that up to 2 mu the mass spectrum off the
+    vacuum consists of finitely many eigenvalues above mu, each with finitely many particles, the
+    existence of the j-th particle for small u and the upper bound
+    limsup (m_j(u) - mu) / u^(2/3) <= lambda_j, and Wigner's classification of the irreducible
+    representations of positive mass. The lower bound, the simplicity and the count
+    are proved.
+    The proof uses only Lean's three standard axioms.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR]
+  msc2020: [82B20, 81T08, 82B27, 60K35]
+sources:
+- title: "Counting Particles Proves McCoy and Wu's (1978) Leading Airy Mass Law at Every Fixed Level of the Ordered Planar Ising Scaling Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25646085
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25646085
+  relationship: formalizes
+  note: >-
+    Preprint, December 26, 2026 (version 1: doi:10.5281/zenodo.25646086). Theorem 1.1 is
+    proved from results of three papers that the paper cites, and from Wigner's classification, which
+    the paper uses without a citation.
+- title: "Two-Dimensional Ising and φ⁴ Field Theories Consist Entirely of Particles in a Magnetic Field and in the Symmetric Phase"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25610937
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25610937
+  relationship: other
+  note: >-
+    Preprint (2026).
+    Theorem 8.1 with Section 3 is the existence of the theory of the scaling limit, ScalingTheory.
+    Proposition 7.4(i), (ii) and Lemma 7.5 are the hypothesis PartFourInputs.
+- title: "McCoy and Wu's (1978) Leading Airy Law Holds for the Lightest Particle in the Ordered Planar Ising Scaling Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25643382
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25643382
+  relationship: other
+  note: >-
+    Preprint (2026).
+    The spontaneous magnetization and Lemmas 2.3(ii), 2.3(iv), 2.6(iii), 2.7(ii), 2.7(iii) and 2.8
+    are the hypothesis PartPInputs. The last four are printed for a fixed half-width of the strip,
+    which is the case constWidths of the hypothesis.
+- title: "Weak Magnetic Fields Create Arbitrarily Many Stable Particles in the Ordered Planar Ising Scaling Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25630120
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25630120
+  relationship: other
+  note: >-
+    Preprint (2026).
+    Theorem 1.1(i), (iv) and (v), the isolated masses, the existence of the j-th particle for small
+    fields and the upper bounds of the mass shifts, are the hypothesis WeakFieldMasses.
+- title: "On Unitary Representations of the Inhomogeneous Lorentz Group"
+  authors: [E. Wigner]
+  id: 10.2307/1968551
+  type: paper
+  location: https://doi.org/10.2307/1968551
+  relationship: other
+  note: >-
+    Ann. of Math. 40 (1939), 149-204. The classification for positive mass, in the form for two
+    space-time dimensions in Section 3 of doi:10.5281/zenodo.25610937, is the hypothesis
+    WignerRealization.
+- title: "Two-dimensional Ising field theory in a magnetic field: Breakup of the cut in the two-point function"
+  authors: [B. M. McCoy, T. T. Wu]
+  id: 10.1103/PhysRevD.18.1259
+  type: paper
+  location: https://doi.org/10.1103/PhysRevD.18.1259
+  relationship: other
+  note: >-
+    Phys. Rev. D 18 (1978), 1259-1267. The mass formula was predicted there.
+related_formalizations:
+- id: "https://github.com/Amoiner/ising-overlap-poles/blob/c68fcd519a1e92b0cdffdcf2f47e12197ba61faf/lean/IsingDfinite/CylinderTransfer.lean"
+  relationship: builds-on
+  note: >-
+    The symmetric Perron-Frobenius theorem in IsingParticleCounting/External/FoundationA/Perron.lean
+    is adapted from this file (MIT License).
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    McCoy-Wu Airy mass law at every fixed level of the ordered planar Ising scaling limit, from cited results on mixing, strips and isolated masses
+  abstract: >-
+    A machine-checked proof that in the scaling limit of the ordered planar Ising model in a weak
+    magnetic field u the scaled shift (m_j(u) - mu) / u^(2/3) of the j-th particle mass below 2 mu,
+    counted with multiplicity, tends to the j-th Airy level for every fixed j, that every fixed
+    initial segment of the masses is simple for small u, and that no further particles appear in
+    bounded windows of the scaled shift. The existence of the j-th particle for small u and the
+    upper bounds of the shifts are inputs. The proof
+    counts states per unit length: every particle gives a density of momentum states, the density
+    is bounded by a localized trace of the low-energy projection of a row, the trace by the number
+    of low energies of a strip, and that number by a sum over Airy levels with the sharp constant.
+    The hypotheses are the
+    theory of the scaling limit, bounds for Ising laws in finite sets near the critical temperature,
+    the spontaneous magnetization and estimates for the strip, the isolated masses with the existence
+    of the j-th particle and their upper bounds, and Wigner's classification. Proved in Lean are the free fermions of the strip without a field and the row
+    gap, the mixing estimates from the bounds in finite sets, the reduction of the strip to two
+    walls from the cited estimates for the strip, the count for two walls with a linear potential, and the comparison of the plane with
+    the strip.
+status:
+  scope: >-
+    Theorem 1.1 of the paper with all its parts, given cited results, each a named hypothesis of the
+    theorem. The upper bounds of the mass shifts and the existence of the j-th particle are among
+    them, as in the paper. Not proved in Lean: the cited results, which are stated and assumed. Not
+    formalized, because the theorem does not state it: the remark that the scaled density of momentum
+    states has the Airy sum as its limit, that the numbers lambda_j are eigenvalues of the
+    rescaled Airy operator, and the remarks in Section 1 on the physical picture and on earlier work. The library also proves, from the same cited results, Theorem 2.1,
+    Propositions 3.4 and 5.1, and Theorem 4.1 for a fixed half-width of the strip. They are steps of the
+    proof and not part of the comparison. The paper prints Theorem 4.1 for all sequences of half-widths
+    with a limit. With the sharp constant that generality is not in Lean, and Theorem 1.1 does not use it.
+    Some intermediate steps are proved in another form, because the Lean proof goes another way.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The theorem is stated for one given theory of the scaling limit at each field. Of its boosts the
+    structure lists only that they are a strongly continuous unitary group with the right covariance
+    of the translations. The masses are listed
+    by the least m such that at least j particles, counted with multiplicity, have masses at most m.
+    The multiplicity of a mass is the largest number of particles of this mass that are orthogonal
+    to each other. Hypotheses about upper limits are stated by eventual bounds for every positive
+    tolerance.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: IsingParticleCounting
+  statements:
+  - source: "Theorem 1.1, given the theory of the scaling limit (doi:10.5281/zenodo.25610937, Theorem 8.1), Proposition 7.4(i), (ii) and Lemma 7.5 of the same paper, Lemmas 2.3(ii), (iv), 2.6(iii), 2.7(ii), (iii), 2.8 and the spontaneous magnetization of doi:10.5281/zenodo.25643382 for fixed half-widths, Theorem 1.1(i), (iv), (v) of doi:10.5281/zenodo.25630120, and Wigner's classification"
+    lean: IsingParticleCounting.theorem_1_1
+    module: RegistryChallenge
+    status: proved

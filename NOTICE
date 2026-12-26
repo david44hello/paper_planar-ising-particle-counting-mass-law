@@ -1,0 +1,8 @@
+Copyright (C) Dave Goel 2026--now.
+
+The original Lean 4 formalization (`lean/`) and repository documentation are licensed under the Apache License 2.0; see LICENSE and LICENSE-APACHE.
+
+lean/IsingParticleCounting/External/FoundationA/Perron.lean adapts the symmetric Perron-Frobenius theorem from
+the file lean/IsingDfinite/CylinderTransfer.lean of the repository
+https://github.com/Amoiner/ising-overlap-poles (commit c68fcd519a1e92b0cdffdcf2f47e12197ba61faf),
+Copyright (c) 2026 Repository Contributors, MIT License. The license text stands at the head of the file.
